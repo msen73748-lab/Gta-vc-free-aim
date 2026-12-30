@@ -1,0 +1,14 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o VCFreeaim_source.zip -d proj
+      - run: command -v ld.lld || (sudo apt-get update && sudo apt-get install -y lld)
+      - run: sh proj/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libVCFreeAim
+          path: proj/out/libVCFreeAim.so
